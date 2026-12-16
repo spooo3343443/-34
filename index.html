@@ -73,6 +73,28 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
 .delivery-row { display: flex; justify-content: space-between; font-size: 13px; color: #f5e6f0; padding: 6px 0; border-bottom: 1px solid #2a1422; }
 .delivery-row:last-child { border-bottom: none; }
 .delivery-row span:first-child { color: #a87895; }
+
+/* Profile */
+.profile-card { background: linear-gradient(135deg, #24121d 0%, #1a0d16 100%); border: 1px solid #3d1f30; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; align-items: center; margin-bottom: 14px; }
+.profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #ff6ec7, #b347a0); display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 10px; box-shadow: 0 0 20px rgba(255, 110, 199, 0.4); }
+.profile-name { font-size: 16px; font-weight: 700; color: #ffe0f4; }
+.profile-id { font-size: 12px; color: #a87895; margin-top: 4px; }
+
+.referral-box { background: linear-gradient(135deg, #24121d 0%, #1a0d16 100%); border: 1px solid #3d1f30; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.referral-title { font-size: 15px; font-weight: 700; color: #ffe0f4; margin-bottom: 8px; }
+.referral-desc { font-size: 12px; color: #a87895; margin-bottom: 14px; line-height: 1.5; }
+.referral-link-box { display: flex; gap: 8px; margin-bottom: 14px; }
+.referral-input { flex: 1; padding: 10px 12px; border-radius: 10px; background: #1e0f18; border: 1px solid #3d1f30; color: #ff8ed8; font-size: 11px; outline: none; font-family: monospace; }
+.referral-copy { padding: 10px 16px; border-radius: 10px; background: linear-gradient(135deg, #ff6ec7 0%, #b347a0 100%); color: #fff; border: none; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.referral-copy:active { opacity: 0.8; }
+.referral-stats { display: flex; gap: 10px; margin-bottom: 14px; }
+.ref-stat { flex: 1; background: #1e0f18; border: 1px solid #3d1f30; border-radius: 10px; padding: 12px; text-align: center; }
+.ref-stat-num { font-size: 22px; font-weight: 800; color: #ff8ed8; }
+.ref-stat-label { font-size: 11px; color: #a87895; margin-top: 4px; }
+.referral-how { background: #1e0f18; border: 1px solid #3d1f30; border-radius: 10px; padding: 12px; }
+.ref-how-title { font-size: 12px; font-weight: 700; color: #ffe0f4; margin-bottom: 8px; }
+.ref-how-step { font-size: 11px; color: #a87895; margin-bottom: 4px; }
+.discount-badge { background: linear-gradient(135deg, rgba(255, 110, 199, 0.2), rgba(179, 71, 160, 0.2)); border: 1px solid #ff6ec7; border-radius: 12px; padding: 14px; text-align: center; color: #ff8ed8; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -135,7 +157,43 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
 
         <div class="page" id="page-profile">
             <h1>Профиль</h1>
-            <div class="empty-state">Профиль</div>
+            <div class="profile-card" id="profileCard">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <div class="profile-name" id="profileName">Загрузка...</div>
+                <div class="profile-id" id="profileId"></div>
+            </div>
+            
+            <div class="referral-box">
+                <div class="referral-title">🎁 Реферальная программа</div>
+                <div class="referral-desc">Пригласи друга и получи <b>скидку 10%</b> на следующий заказ! Твой друг тоже получит скидку 10%.</div>
+                
+                <div class="referral-link-box">
+                    <input type="text" class="referral-input" id="referralLink" readonly placeholder="Загрузка...">
+                    <button class="referral-copy" onclick="copyReferral()">Копировать</button>
+                </div>
+                
+                <div class="referral-stats">
+                    <div class="ref-stat">
+                        <div class="ref-stat-num" id="invitedCount">0</div>
+                        <div class="ref-stat-label">Приглашено</div>
+                    </div>
+                    <div class="ref-stat">
+                        <div class="ref-stat-num" id="discountStatus">—</div>
+                        <div class="ref-stat-label">Скидка</div>
+                    </div>
+                </div>
+                
+                <div class="referral-how">
+                    <div class="ref-how-title">Как это работает:</div>
+                    <div class="ref-how-step">1. Скопируй свою ссылку</div>
+                    <div class="ref-how-step">2. Отправь другу</div>
+                    <div class="ref-how-step">3. Друг переходит по ссылке → оба получают скидку 10%</div>
+                </div>
+            </div>
+            
+            <div class="discount-badge" id="discountBadge" style="display:none;">
+                🎉 У тебя активна скидка <b>10%</b>!
+            </div>
         </div>
     </div>
 
@@ -148,6 +206,12 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
 </div>
 
 <script>
+const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+if (tg) {
+    try { tg.expand(); } catch (e) {}
+    try { tg.ready(); } catch (e) {}
+}
+
 const LIQUID_IMG = `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="122" rx="34" ry="6" fill="#000" opacity="0.35"/><rect x="44" y="6" width="32" height="14" rx="5" fill="#3f4a44"/><rect x="46" y="8" width="28" height="4" rx="2" fill="#59665f" opacity="0.8"/><rect x="50" y="20" width="20" height="10" rx="3" fill="#4c5a52"/><path d="M38 34 Q38 30 48 30 L72 30 Q82 30 82 34 L82 110 Q82 118 72 118 L48 118 Q38 118 38 110 Z" fill="#4d5a53"/><path d="M46 38 Q46 36 49 36 L53 36 L53 112 Q46 112 46 106 Z" fill="#7a8a80" opacity="0.35"/><ellipse cx="60" cy="38" rx="16" ry="4" fill="#62706a" opacity="0.5"/><rect x="42" y="102" width="36" height="14" rx="6" fill="#2f3833" opacity="0.5"/></svg>`;
 
 const SNUS_IMG = `<svg viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg"><ellipse cx="65" cy="112" rx="40" ry="8" fill="#000" opacity="0.35"/><ellipse cx="65" cy="98" rx="44" ry="14" fill="#3a433d"/><rect x="21" y="52" width="88" height="46" fill="#4d5a53"/><ellipse cx="65" cy="52" rx="44" ry="14" fill="#5c6b62"/><ellipse cx="65" cy="48" rx="40" ry="12" fill="#3f4a44"/><ellipse cx="65" cy="46" rx="34" ry="9" fill="#4c5a52"/><ellipse cx="65" cy="44" rx="26" ry="6" fill="#5c6b62" opacity="0.7"/><path d="M34 52 Q34 48 42 46 L52 45 L52 60 Q40 62 34 60 Z" fill="#7a8a80" opacity="0.35"/><path d="M24 88 Q65 104 106 88 L106 98 Q65 114 24 98 Z" fill="#2f3833" opacity="0.6"/></svg>`;
@@ -186,6 +250,71 @@ async function init() {
         document.getElementById('navAdmin').style.display = 'flex';
         renderAdminList();
     }
+
+    // Реферальная система: обработка параметра ref
+    const ref = urlParams.get('ref');
+    if (ref && TG_ID) {
+        await fetch(API_BASE + '/api/referral/accept', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({tg_id: TG_ID, ref: ref})
+        });
+    }
+
+    // Загрузка данных профиля
+    loadProfile();
+}
+
+async function loadProfile() {
+    if (!TG_ID) {
+        document.getElementById('profileName').textContent = 'Гость';
+        return;
+    }
+
+    // Загрузка реферальных данных
+    try {
+        const r = await fetch(API_BASE + '/api/referral?tg_id=' + TG_ID);
+        const data = await r.json();
+        
+        document.getElementById('referralLink').value = data.link || '';
+        document.getElementById('invitedCount').textContent = data.invited_count || 0;
+        document.getElementById('discountStatus').textContent = data.has_discount ? '10%' : '—';
+        
+        if (data.has_discount) {
+            document.getElementById('discountBadge').style.display = 'block';
+        }
+    } catch (e) {
+        console.error('Referral load error:', e);
+    }
+
+    // Информация о пользователе из Telegram
+    if (typeof tg !== 'undefined' && tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        const user = tg.initDataUnsafe.user;
+        document.getElementById('profileName').textContent = user.first_name + (user.last_name ? ' ' + user.last_name : '');
+        document.getElementById('profileId').textContent = '@' + (user.username || 'unknown') + ' · ID: ' + user.id;
+        if (user.photo_url) {
+            document.getElementById('profileAvatar').innerHTML = '<img src="' + user.photo_url + '" style="width:100%;height:100%;border-radius:50%;">';
+        }
+    } else {
+        document.getElementById('profileName').textContent = 'Пользователь';
+        document.getElementById('profileId').textContent = 'ID: ' + TG_ID;
+    }
+}
+
+function copyReferral() {
+    const input = document.getElementById('referralLink');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(input.value).then(() => {
+        const btn = document.querySelector('.referral-copy');
+        btn.textContent = 'Скопировано!';
+        setTimeout(() => btn.textContent = 'Копировать', 2000);
+    }).catch(() => {
+        document.execCommand('copy');
+        const btn = document.querySelector('.referral-copy');
+        btn.textContent = 'Скопировано!';
+        setTimeout(() => btn.textContent = 'Копировать', 2000);
+    });
 }
 
 function buildProducts() {

@@ -42,6 +42,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 CATALOG_FILE = os.path.join(BASE, "catalog.json")
 ADMINS_FILE = os.path.join(BASE, "admins.json")
 ORDERS_FILE = os.path.join(BASE, "orders.json")
+REFERRALS_FILE = os.path.join(BASE, "referrals.json")
 
 # ==========================================================
 # ФАЙЛЫ
@@ -69,6 +70,16 @@ def load_orders():
 def save_orders(orders):
     with open(ORDERS_FILE, "w", encoding="utf-8") as f:
         json.dump(orders, f, ensure_ascii=False, indent=2)
+
+def load_referrals():
+    if not os.path.exists(REFERRALS_FILE):
+        return {}
+    with open(REFERRALS_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def save_referrals(data):
+    with open(REFERRALS_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
 
 # ==========================================================
 # FLASK API
@@ -137,6 +148,81 @@ def api_orders():
     if not is_admin_request():
         abort(403)
     return jsonify(load_orders())
+
+# ==========================================================
+# РЕФЕРАЛЬНАЯ СИСТЕМА
+# ==========================================================
+@app.route("/api/referral", methods=["GET"])
+def api_referral():
+    """Получить реферальную ссылку и статистику пользователя"""
+    tg_id = request.args.get("tg_id")
+    if not tg_id:
+        return jsonify({"error": "tg_id required"}), 400
+    
+    referrals = load_referrals()
+    user_key = str(tg_id)
+    
+    # Считаем сколько людей пригласил пользователь
+    invited_count = sum(1 for v in referrals.values() if str(v.get("referrer_id")) == user_key)
+    
+    # Есть ли скидка у пользователя (его кто-то пригласил)
+    has_discount = user_key in referrals and referrals[user_key].get("referrer_id") is not None
+    
+    # Ссылка: WEB_APP_URL с параметром ref
+    referral_link = f"{WEB_APP_URL}?ref={tg_id}"
+    
+    return jsonify({
+        "link": referral_link,
+        "invited_count": invited_count,
+        "has_discount": has_discount,
+        "discount_percent": 10 if has_discount else 0
+    })
+
+@app.route("/api/referral/accept", methods=["POST"])
+def api_referral_accept():
+    """Принять реферальную ссылку (новый пользователь перешёл по ссылке)"""
+    data = request.get_json()
+    if not data:
+        return jsonify({"error": "No data"}), 400
+    
+    new_user_id = str(data.get("tg_id"))
+    referrer_id = str(data.get("ref"))
+    
+    if not new_user_id or not referrer_id:
+        return jsonify({"error": "tg_id and ref required"}), 400
+    
+    if new_user_id == referrer_id:
+        return jsonify({"error": "Cannot refer yourself"}), 400
+    
+    referrals = load_referrals()
+    
+    # Если пользователь уже есть — не перезаписываем
+    if new_user_id in referrals:
+        return jsonify({"ok": True, "already": True})
+    
+    referrals[new_user_id] = {
+        "referrer_id": referrer_id,
+        "accepted_at": time.strftime("%Y-%m-%d %H:%M:%S")
+    }
+    save_referrals(referrals)
+    
+    return jsonify({"ok": True, "discount": 10})
+
+@app.route("/api/discount", methods=["GET"])
+def api_discount():
+    """Проверить скидку пользователя"""
+    tg_id = request.args.get("tg_id")
+    if not tg_id:
+        return jsonify({"has_discount": False, "discount_percent": 0})
+    
+    referrals = load_referrals()
+    user_key = str(tg_id)
+    has_discount = user_key in referrals
+    
+    return jsonify({
+        "has_discount": has_discount,
+        "discount_percent": 10 if has_discount else 0
+    })
 
 def run_flask():
     app.run(host=HOST, port=PORT, debug=False, use_reloader=False)
@@ -222,6 +308,27 @@ def callback_order(call):
 
 @bot.message_handler(commands=["start"])
 def cmd_start(message):
+    # Обработка реферальной ссылки: /start ref_123456
+    parts = (message.text or "").split()
+    referrer_id = None
+    if len(parts) > 1 and parts[1].startswith("ref_"):
+        referrer_id = parts[1][4:]
+        try:
+            referrals = load_referrals()
+            user_key = str(message.from_user.id)
+            if user_key not in referrals and referrer_id != user_key:
+                referrals[user_key] = {
+                    "referrer_id": referrer_id,
+                    "accepted_at": time.strftime("%Y-%m-%d %H:%M:%S")
+                }
+                save_referrals(referrals)
+                bot.send_message(
+                    message.chat.id,
+                    "🎁 Ты перешёл по реферальной ссылке! Теперь у тебя <b>скидка 10%</b> на первый заказ!"
+                )
+        except Exception as e:
+            print("referral error:", e)
+
     kb = InlineKeyboardMarkup()
     kb.add(
         InlineKeyboardButton(
