@@ -6,6 +6,7 @@ import time
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 from flask import Flask, request, jsonify, send_from_directory, abort
+from flask_cors import CORS
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -73,6 +74,7 @@ def save_orders(orders):
 # FLASK API
 # ==========================================================
 app = Flask(__name__)
+CORS(app)
 
 def is_admin_request():
     tg_id = request.args.get("tg_id") or request.form.get("tg_id")
