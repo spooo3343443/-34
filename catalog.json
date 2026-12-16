@@ -1,0 +1,244 @@
+{
+  "snus": {
+    "label": "🍬 Снюс",
+    "categories": {
+      "stalker": {"name": "Сталкер", "products": {"stalker": {"name": "Сталкер", "price": 500, "photo": "", "strength": "", "stock": "1", "desc": ""}}},
+      "kasta": {"name": "Каста", "products": {"kasta": {"name": "Каста", "price": 500, "photo": "", "strength": "", "stock": "1", "desc": ""}}},
+      "samoubiytsa": {"name": "Самоубийца", "products": {"samoubiytsa": {"name": "Самоубийца", "price": 500, "photo": "", "strength": "", "stock": "1", "desc": ""}}},
+      "kasta_covid": {
+        "name": "Каста Ковид 228",
+        "products": {
+          "kc_1": {"name": "Хворь из лесных ягод", "price": 600, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "kc_2": {"name": "ПЦР с малиновым поником", "price": 600, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "kc_3": {"name": "Сливочно-клубничный вирус", "price": 600, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "kc_4": {"name": "Грейпфрутовая вакцинация", "price": 600, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "isterika_greh": {
+        "name": "Истерика Грех",
+        "products": {
+          "ig_1": {"name": "Тутти фрутти", "price": 640, "photo": "", "strength": "190 мг", "stock": "1", "desc": ""},
+          "ig_2": {"name": "Редбулл вишня", "price": 640, "photo": "", "strength": "190 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "odens_cold_dry": {"name": "ODENS COLD DRY (табачный)", "products": {"od_1": {"name": "ODENS COLD DRY (табачный)", "price": 360, "photo": "", "strength": "", "stock": "1", "desc": ""}}}
+    }
+  },
+  "liquids": {
+    "label": "💧 Жидкости",
+    "categories": {
+      "monashka_hard": {
+        "name": "Злая монашка HARD",
+        "products": {
+          "mh_1": {"name": "Йогурт персик с черникой", "price": 640, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "mh_2": {"name": "Ягодный морс", "price": 640, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "mh_3": {"name": "Жвачка смородина", "price": 640, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "mh_4": {"name": "Жвачка земляника", "price": 640, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "mh_5": {"name": "Жвачка арбуз", "price": 640, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "mh_6": {"name": "Фанта с колой", "price": 640, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "mh_7": {"name": "Энергетик вишня лед", "price": 640, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "monashka_ice": {
+        "name": "Злая монашка ICE",
+        "products": {
+          "mi_1": {"name": "Энергетик лед", "price": 640, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "mi_2": {"name": "Липтон персик лед", "price": 640, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "mi_3": {"name": "Домашний компот клюква смородина", "price": 640, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "mi_4": {"name": "Яблоко лед", "price": 640, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "monashka_duall": {"name": "Злая монашка & DUALL", "products": {"md_1": {"name": "Сладкая мята", "price": 640, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}}},
+      "poshlaia_rabynia": {
+        "name": "Пошлая рабыня",
+        "products": {
+          "pr_1": {"name": "Клюквенный морс", "price": 620, "photo": "", "strength": "83 мг", "stock": "1", "desc": ""},
+          "pr_2": {"name": "Ягодная садовая", "price": 620, "photo": "", "strength": "83 мг", "stock": "1", "desc": ""},
+          "pr_3": {"name": "Вишневый лимонад", "price": 620, "photo": "", "strength": "83 мг", "stock": "1", "desc": ""},
+          "pr_4": {"name": "Энергетик", "price": 620, "photo": "", "strength": "83 мг", "stock": "1", "desc": ""},
+          "pr_5": {"name": "Арбуз дыня", "price": 620, "photo": "", "strength": "83 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "monashka_sweet": {
+        "name": "Злая монашка SWEET",
+        "products": {
+          "ms_1": {"name": "Чупа-чупс клубника арбуз", "price": 600, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ms_2": {"name": "Редбул малина", "price": 600, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ms_3": {"name": "Арбузный скиттлс", "price": 600, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ms_4": {"name": "Энергетик смородина", "price": 600, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ms_5": {"name": "Черная смородина клюква", "price": 600, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "annima_gold": {
+        "name": "ANNIMA LOVE | GOLD EDITION",
+        "products": {
+          "ag_1": {"name": "Сок из диких ягод", "price": 580, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ag_2": {"name": "Сочный персик", "price": 580, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ag_3": {"name": "Гранат голубика", "price": 580, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ag_4": {"name": "Клубника банан", "price": 580, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ag_5": {"name": "Энергетик", "price": 580, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "rick_bad_trip": {"name": "RICK AND MORTY BAD TRIP", "products": {"bt_1": {"name": "Яблоко малина", "price": 540, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}}},
+      "rick_bad_acid": {"name": "RICK AND MORTY BAD ACID", "products": {"ba_1": {"name": "Лимонные леденцы", "price": 540, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}}},
+      "rick_russia": {
+        "name": "RICK AND MORTY RUSSIA",
+        "products": {
+          "rr_1": {"name": "Черная смородина", "price": 520, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "rr_2": {"name": "Сладкое яблоко мандарин", "price": 520, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "rr_3": {"name": "Компот из клюквы и смородины", "price": 520, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "podonki_alfa": {
+        "name": "PODONKI & ALFA HARD",
+        "products": {
+          "pa_1": {"name": "Малина хвоя", "price": 520, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "pa_2": {"name": "Персиковый лимонад", "price": 520, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "pa_3": {"name": "Ягодный смузи", "price": 520, "photo": "", "strength": "70 мг", "stock": "2", "desc": ""},
+          "pa_4": {"name": "Дыня", "price": 520, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "phobia_anarchy": {
+        "name": "РНОBIA АНАРХИЯ & ANNIMA LOVE",
+        "products": {
+          "ph_1": {"name": "Вишневый скиттлс", "price": 500, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ph_2": {"name": "Голубика черная смородина", "price": 500, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ph_3": {"name": "Фруктовый скиттлс", "price": 500, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ph_4": {"name": "Морс из домашних ягод", "price": 500, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ph_5": {"name": "Дикие ягоды", "price": 500, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "catswill_extra": {
+        "name": "CATSWILL EXTRA",
+        "products": {
+          "ce_1": {"name": "Яблоко виноград", "price": 480, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ce_2": {"name": "Виноград лайм мята", "price": 480, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ce_3": {"name": "Кислый земляничный чупа-чупс", "price": 480, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ce_4": {"name": "Скиттлс апельсин лайм", "price": 480, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""},
+          "ce_5": {"name": "Виноград дыня", "price": 480, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "milfa": {
+        "name": "Милфа",
+        "products": {
+          "ml_1": {"name": "Свежий арбуз смузи", "price": 460, "photo": "", "strength": "90 мг", "stock": "1", "desc": ""},
+          "ml_2": {"name": "Монстр ягодная шипучка", "price": 460, "photo": "", "strength": "90 мг", "stock": "1", "desc": ""},
+          "ml_3": {"name": "Литэнерджи ягоды", "price": 460, "photo": "", "strength": "90 мг", "stock": "1", "desc": ""},
+          "ml_4": {"name": "Монстр персик", "price": 460, "photo": "", "strength": "90 мг", "stock": "1", "desc": ""},
+          "ml_5": {"name": "Монстр манго", "price": 460, "photo": "", "strength": "90 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "annima_killer": {
+        "name": "ANNIMA LOVE | KILLER",
+        "products": {
+          "ak_1": {"name": "Апельсин вишня", "price": 460, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ak_2": {"name": "Виноградная фанта", "price": 460, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ak_3": {"name": "Клубничный коктейль", "price": 460, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ak_4": {"name": "Ягодная жвачка", "price": 460, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""},
+          "ak_5": {"name": "Яблоко киви", "price": 460, "photo": "", "strength": "80 мг", "stock": "1", "desc": ""}
+        }
+      },
+      "podonki_vintage": {"name": "PODONKI VINTAGE HARD", "products": {"pv_1": {"name": "Пина колада с грушей", "price": 460, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""}}},
+      "rick_acid_440": {"name": "RICK AND MORTY НА ЗАМЕРЗОНЕ ACID", "products": {"ra_1": {"name": "Кислая апельсиновая темми", "price": 440, "photo": "", "strength": "70 мг", "stock": "1", "desc": ""}}},
+      "podonki_podgon": {"name": "PODONKI PODGON", "products": {"pp_1": {"name": "Смородина черника", "price": 360, "photo": "", "strength": "20 мг", "stock": "1", "desc": ""}}}
+    }
+  },
+  "odnorazki": {
+    "label": "💨 Одноразки",
+    "categories": {
+      "gang_immortal": {
+        "name": "Gang immortal 16000",
+        "products": {
+          "gi_1": {"name": "Бабл гам", "price": 2140, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gi_2": {"name": "Вишневый виноградный смузи", "price": 2140, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "elfbar_gh_33000": {
+        "name": "ELFBAR | GH 33000 PRO",
+        "products": {
+          "gh33_1": {"name": "Вишня гранат ананас", "price": 1760, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh33_2": {"name": "Кислая клубника питайя", "price": 1760, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh33_3": {"name": "Кислая черника лимон", "price": 1760, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh33_4": {"name": "Яблоко киви лед", "price": 1760, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh33_5": {"name": "Апельсиновая газировка", "price": 1760, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "elfbar_gh_23000": {
+        "name": "ELFBAR | GH 23000",
+        "products": {
+          "gh23_1": {"name": "Черная виноградная сода", "price": 1600, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh23_2": {"name": "Кислая грушевая сода", "price": 1600, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh23_3": {"name": "Кислая персиковая сода", "price": 1600, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh23_4": {"name": "Лайм грейпфрут лед", "price": 1600, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "gh23_5": {"name": "Ледяная мята", "price": 1600, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "elfbar_triplex_30000": {
+        "name": "ELFBAR | TRIPLEX 30.000",
+        "products": {
+          "tr30_1": {"name": "Клубника персик вишня", "price": 1540, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "tr30_2": {"name": "Кислая ежевика лед", "price": 1540, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "elfbar_moonlight_25000": {
+        "name": "Elfbar moonlight 25к",
+        "products": {
+          "ml25_1": {"name": "Клубника киви лед", "price": 1440, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "ml25_2": {"name": "Манго персик арбуз", "price": 1440, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "ml25_3": {"name": "Арбуз канталупа гуава", "price": 1440, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "elfbar_booster_30000": {"name": "ELFBAR Booster 30000", "products": {"bo30_1": {"name": "Ледяной арбуз мята", "price": 1400, "photo": "", "strength": "", "stock": "1", "desc": ""}}},
+      "elfbar_fs_18000": {
+        "name": "ELFBAR | FS 18000",
+        "products": {
+          "fs18_1": {"name": "Тройное манго", "price": 1160, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "fs18_2": {"name": "Фруктовый микс", "price": 1160, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "elfbar": {
+        "name": "ELF BAR",
+        "products": {
+          "elf_flavor_1": {"name": "ELF BAR — Ледяная мята", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""},
+          "elf_flavor_2": {"name": "ELF BAR — Лайм грейпфрут лед", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""},
+          "elf_flavor_3": {"name": "ELF BAR — Ледяной арбуз мята", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""},
+          "elf_flavor_4": {"name": "ELF BAR — Meta Moon", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""}
+        }
+      }
+    }
+  },
+  "pods": {
+    "label": "🔧 Под-системы",
+    "categories": {
+      "vaporesso_xros": {
+        "name": "Vaporesso Xros",
+        "products": {
+          "prod_9891568": {"name": "VAPORESSO | XROS PRO 2", "price": 3460, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "prod_xros6mini": {"name": "VAPORESSO | Xros 6 mini", "price": 2000, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "prod_xros5leather": {"name": "VAPORESSO | Xros 5 Leather edition", "price": 2900, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      },
+      "smoant_pasito": {
+        "name": "Smoant",
+        "products": {
+          "prod_pasito3": {"name": "Smoant | PASITO 3", "price": 4700, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      }
+    }
+  },
+  "cartridges": {
+    "label": "📦 Картриджи",
+    "categories": {
+      "xros_cartridges": {
+        "name": "Картриджи на XROS",
+        "products": {
+          "xros_04": {"name": "0.4 Ом, 3 мл", "price": 350, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "xros_06": {"name": "0.6 Ом, 3 мл", "price": 300, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "xros_07": {"name": "0.7 Ом, 3 мл", "price": 325, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "xros_08": {"name": "0.8 Ом, 3 мл", "price": 375, "photo": "", "strength": "", "stock": "1", "desc": ""},
+          "xros_12": {"name": "1.2 Ом, 2 мл", "price": 325, "photo": "", "strength": "", "stock": "1", "desc": ""}
+        }
+      }
+    }
+  }
+}

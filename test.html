@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NIIKON BUST</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+body { background: #12080f; color: #f5e6f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; justify-content: center; min-height: 100vh; }
+.app { width: 100%; max-width: 430px; background: linear-gradient(180deg, #1a0d16 0%, #12080f 100%); min-height: 100vh; display: flex; flex-direction: column; position: relative; padding-bottom: 70px; }
+.header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: rgba(26, 13, 22, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #331a29; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-logo { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #ff6ec7, #b347a0); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 0 12px rgba(255, 110, 199, 0.5); }
+.brand-name { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: #ffe0f4; }
+.brand-sub { font-size: 10px; color: #a87895; }
+.header-icons { display: flex; align-items: center; gap: 14px; }
+.icon-btn { width: 34px; height: 34px; border-radius: 50%; background: #2a1422; display: flex; align-items: center; justify-content: center; color: #ff8ed8; font-size: 16px; cursor: pointer; border: 1px solid #3d1f30; }
+.content { padding: 0 16px; flex: 1; }
+.page { display: none; }
+.page.active { display: block; }
+h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; text-shadow: 0 0 20px rgba(255, 110, 199, 0.3); }
+.search { width: 100%; padding: 12px 14px; border-radius: 12px; background: #1e0f18; border: 1px solid #3d1f30; color: #f5e6f0; font-size: 14px; outline: none; margin-bottom: 12px; }
+.search::placeholder { color: #7a4d66; }
+.search:focus { border-color: #ff6ec7; }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+.cat { padding: 8px 14px; border-radius: 20px; background: #1e0f18; border: 1px solid #3d1f30; color: #b58aa3; font-size: 13px; white-space: nowrap; cursor: pointer; transition: 0.2s; }
+.cat.active { background: linear-gradient(135deg, #ff6ec7, #d94ca8); color: #fff; border-color: #ff6ec7; font-weight: 700; box-shadow: 0 0 14px rgba(255, 110, 199, 0.5); }
+.subcats { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
+.subcat { padding: 6px 12px; border-radius: 16px; background: #1e0f18; border: 1px solid #3d1f30; color: #a87895; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.subcat.active { border-color: #ff6ec7; color: #ff8ed8; }
+.section-title { font-size: 15px; font-weight: 700; margin: 14px 0 10px; display: flex; justify-content: space-between; color: #ffe0f4; }
+.section-title span { font-size: 12px; color: #a87895; font-weight: 400; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card { background: linear-gradient(180deg, #24121d 0%, #1a0d16 100%); border: 1px solid #3d1f30; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; position: relative; transition: 0.2s; }
+.card:hover { border-color: #ff6ec7; box-shadow: 0 0 20px rgba(255, 110, 199, 0.2); }
+.card-img { height: 110px; border-radius: 10px; background: radial-gradient(circle at 50% 60%, #2d1225 0%, #160a12 100%); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; overflow: hidden; }
+.card-img svg { height: 95px; width: auto; }
+.fav-btn { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(26, 13, 22, 0.85); display: flex; align-items: center; justify-content: center; color: #b58aa3; font-size: 13px; cursor: pointer; border: 1px solid #3d1f30; }
+.fav-btn.active { color: #ff6ec7; border-color: #ff6ec7; }
+.card-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; color: #ffe0f4; }
+.card-desc { font-size: 11px; color: #a87895; margin-bottom: 6px; }
+.card-meta { display: flex; justify-content: space-between; font-size: 10px; color: #a87895; margin-bottom: 8px; }
+.badge { padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 600; }
+.badge.green { background: rgba(255, 110, 199, 0.2); color: #ff8ed8; }
+.badge.orange { background: rgba(255, 165, 0, 0.2); color: #ffb84d; }
+.price { font-size: 16px; font-weight: 800; margin-bottom: 8px; color: #ff8ed8; }
+.btn-cart { width: 100%; padding: 10px; border-radius: 10px; background: linear-gradient(135deg, #ff6ec7 0%, #b347a0 100%); color: #fff; border: none; font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(255, 110, 199, 0.3); }
+.btn-cart:hover { box-shadow: 0 4px 20px rgba(255, 110, 199, 0.6); }
+.btn-cart:active { opacity: 0.8; }
+.empty-state { background: #1e0f18; border: 1px solid #3d1f30; border-radius: 14px; padding: 20px; text-align: center; color: #a87895; font-size: 13px; margin-bottom: 14px; }
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; background: rgba(26, 13, 22, 0.97); backdrop-filter: blur(10px); border-top: 1px solid #3d1f30; display: flex; justify-content: space-around; align-items: center; padding: 8px 0 10px; z-index: 20; }
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #7a4d66; font-size: 10px; cursor: pointer; padding: 0 10px; transition: 0.2s; }
+.nav-item.active { color: #ff8ed8; text-shadow: 0 0 8px rgba(255, 110, 199, 0.5); }
+.nav-icon { font-size: 18px; }
+.cart-badge { position: absolute; top: -4px; right: -8px; background: #ff6ec7; color: #12080f; font-size: 9px; font-weight: 800; border-radius: 10px; padding: 1px 5px; box-shadow: 0 0 8px rgba(255, 110, 199, 0.8); }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #3d1f30; font-size: 13px; }
+.cart-controls { display: flex; align-items: center; gap: 6px; }
+.qty-btn { width: 22px; height: 22px; border-radius: 6px; background: #2a1422; border: 1px solid #3d1f30; color: #ff8ed8; cursor: pointer; font-weight: 700; }
+.cart-total { margin-top: 12px; font-weight: 800; font-size: 16px; color: #ff8ed8; display: flex; justify-content: space-between; }
+.order-btn { width: 100%; padding: 12px; margin-top: 14px; border-radius: 10px; background: linear-gradient(135deg, #ff6ec7 0%, #b347a0 100%); color: #fff; border: none; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 110, 199, 0.3); }
+.order-form { display: none; margin-top: 14px; }
+.order-form.active { display: block; }
+.order-form input, .order-form textarea { width: 100%; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; background: #1e0f18; border: 1px solid #3d1f30; color: #f5e6f0; font-size: 13px; outline: none; }
+.order-form input:focus, .order-form textarea:focus { border-color: #ff6ec7; }
+.order-form textarea { resize: none; min-height: 60px; }
+.admin-btn { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 10px; background: #2a1422; border: 1px solid #ff6ec7; color: #ff8ed8; font-weight: 700; cursor: pointer; }
+.admin-row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+.admin-input { flex: 1; padding: 8px; border-radius: 8px; background: #1e0f18; border: 1px solid #3d1f30; color: #f5e6f0; font-size: 12px; outline: none; }
+.admin-del { padding: 8px 10px; border-radius: 8px; background: #3d1f30; color: #ff6ec7; border: none; cursor: pointer; }
+.delivery-info { margin-top: 18px; background: #1e0f18; border: 1px solid #3d1f30; border-radius: 14px; padding: 14px; }
+.delivery-title { font-size: 14px; font-weight: 800; color: #ff8ed8; margin-bottom: 10px; }
+.delivery-row { display: flex; justify-content: space-between; font-size: 13px; color: #f5e6f0; padding: 6px 0; border-bottom: 1px solid #2a1422; }
+.delivery-row:last-child { border-bottom: none; }
+.delivery-row span:first-child { color: #a87895; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="header">
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <div class="brand-name">NIIKON BUST</div>
+                <div class="brand-sub">Mini App · 18+</div>
+            </div>
+        </div>
+        <div class="header-icons">
+            <div class="icon-btn">🔔</div>
+            <div class="icon-btn">R</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="page active" id="page-catalog">
+            <h1>NIIKON BUST</h1>
+            <input class="search" id="searchInput" placeholder="Найти вкус, марку или модель">
+            <div class="cats" id="categoryBar"></div>
+            <div class="subcats" id="subcategoryBar"></div>
+            <div class="section-title">Все товары <span id="productsCount">0 позиций</span></div>
+            <div class="grid" id="catalogGrid"></div>
+        </div>
+
+        <div class="page" id="page-cart">
+            <h1>Корзина</h1>
+            <div class="empty-state" id="cartContent">Корзина пуста</div>
+            <div class="cart-total" id="cartTotal" style="display:none;">
+                <span>Итого:</span><span id="cartTotalSum">0 ₽</span>
+            </div>
+            <button class="order-btn" id="openOrderBtn" style="display:none;" onclick="toggleOrderForm()">Оформить заказ</button>
+
+            <div class="order-form" id="orderForm">
+                <input id="orderUsername" placeholder="@username (обязательно)">
+                <input id="orderName" placeholder="Ваше имя (необязательно)">
+                <textarea id="orderComment" placeholder="Комментарий к заказу (необязательно)"></textarea>
+                <input id="orderAddress" placeholder="Адрес доставки (обязательно)">
+                <button class="order-btn" onclick="submitOrder()">Подтвердить заказ</button>
+            </div>
+
+            <div class="delivery-info" id="deliveryInfo">
+                <div class="delivery-title">🚚 Доставка</div>
+                <div class="delivery-row"><span>Южный</span><span>дешевле 150 сотки</span></div>
+                <div class="delivery-row"><span>Центр</span><span>250 ₽</span></div>
+                <div class="delivery-row"><span>Северный</span><span>350 ₽</span></div>
+                <div class="delivery-row"><span>Пригород (Некрасовка и т.д.)</span><span>по договорённости</span></div>
+            </div>
+        </div>
+
+        <div class="page" id="page-admin">
+            <h1>Админ-панель</h1>
+            <div class="empty-state">Редактирование прайса</div>
+            <div id="adminList"></div>
+            <button class="admin-btn" onclick="saveCatalog()">Сохранить прайс</button>
+        </div>
+
+        <div class="page" id="page-profile">
+            <h1>Профиль</h1>
+            <div class="empty-state">Профиль</div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" data-page="catalog"><div class="nav-icon">🏠</div>Главная</div>
+        <div class="nav-item" data-page="catalog"><div class="nav-icon">▦</div>Каталог</div>
+        <div class="nav-item" data-page="cart"><div class="nav-icon" style="position:relative;">🛒<span class="cart-badge" id="cartBadge" style="display:none;">0</span></div>Корзина</div>
+        <div class="nav-item" data-page="admin" id="navAdmin" style="display:none;"><div class="nav-icon">⚙️</div>Админ</div>
+        <div class="nav-item" data-page="profile"><div class="nav-icon">👤</div>Профиль</div>
+    </div>
+</div>
+
+<script>
+const LIQUID_IMG = `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="122" rx="34" ry="6" fill="#000" opacity="0.35"/><rect x="44" y="6" width="32" height="14" rx="5" fill="#3f4a44"/><rect x="46" y="8" width="28" height="4" rx="2" fill="#59665f" opacity="0.8"/><rect x="50" y="20" width="20" height="10" rx="3" fill="#4c5a52"/><path d="M38 34 Q38 30 48 30 L72 30 Q82 30 82 34 L82 110 Q82 118 72 118 L48 118 Q38 118 38 110 Z" fill="#4d5a53"/><path d="M46 38 Q46 36 49 36 L53 36 L53 112 Q46 112 46 106 Z" fill="#7a8a80" opacity="0.35"/><ellipse cx="60" cy="38" rx="16" ry="4" fill="#62706a" opacity="0.5"/><rect x="42" y="102" width="36" height="14" rx="6" fill="#2f3833" opacity="0.5"/></svg>`;
+
+const SNUS_IMG = `<svg viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg"><ellipse cx="65" cy="112" rx="40" ry="8" fill="#000" opacity="0.35"/><ellipse cx="65" cy="98" rx="44" ry="14" fill="#3a433d"/><rect x="21" y="52" width="88" height="46" fill="#4d5a53"/><ellipse cx="65" cy="52" rx="44" ry="14" fill="#5c6b62"/><ellipse cx="65" cy="48" rx="40" ry="12" fill="#3f4a44"/><ellipse cx="65" cy="46" rx="34" ry="9" fill="#4c5a52"/><ellipse cx="65" cy="44" rx="26" ry="6" fill="#5c6b62" opacity="0.7"/><path d="M34 52 Q34 48 42 46 L52 45 L52 60 Q40 62 34 60 Z" fill="#7a8a80" opacity="0.35"/><path d="M24 88 Q65 104 106 88 L106 98 Q65 114 24 98 Z" fill="#2f3833" opacity="0.6"/></svg>`;
+
+const DISPOSABLE_IMG = `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="150" rx="30" ry="6" fill="#000" opacity="0.35"/><rect x="36" y="10" width="48" height="18" rx="6" fill="#4c5a52"/><rect x="38" y="12" width="44" height="5" rx="2.5" fill="#62706a" opacity="0.8"/><path d="M34 28 Q34 24 42 24 L78 24 Q86 24 86 28 L86 138 Q86 146 78 146 L42 146 Q34 146 34 138 Z" fill="#4d5a53"/><path d="M42 34 Q42 31 46 31 L50 31 L50 140 Q42 140 42 134 Z" fill="#7a8a80" opacity="0.35"/><rect x="44" y="40" width="32" height="96" rx="4" fill="#3a433d" opacity="0.6"/><rect x="38" y="128" width="44" height="16" rx="6" fill="#2f3833" opacity="0.55"/></svg>`;
+
+const POD_IMG = `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="150" rx="28" ry="6" fill="#000" opacity="0.35"/><path d="M48 8 L72 8 L68 26 L52 26 Z" fill="#3a433d"/><rect x="50" y="24" width="20" height="8" rx="3" fill="#4c5a52"/><path d="M36 34 Q36 30 44 30 L76 30 Q84 30 84 34 L84 138 Q84 146 76 146 L44 146 Q36 146 36 138 Z" fill="#4d5a53"/><circle cx="60" cy="70" r="8" fill="#2f3833"/><circle cx="60" cy="70" r="4" fill="#c6f432" opacity="0.9"/><rect x="52" y="95" width="16" height="4" rx="2" fill="#7a8a80" opacity="0.6"/><path d="M44 40 Q44 37 48 37 L52 37 L52 140 Q44 140 44 134 Z" fill="#7a8a80" opacity="0.3"/></svg>`;
+
+const CARTRIDGE_IMG = `<svg viewBox="0 0 140 170" xmlns="http://www.w3.org/2000/svg"><ellipse cx="70" cy="162" rx="40" ry="7" fill="#000" opacity="0.35"/><path d="M40 18 Q40 8 52 8 L88 8 Q100 8 100 18 L104 52 L36 52 Z" fill="#1f2326"/><path d="M44 16 Q44 12 52 12 L86 12 Q94 12 94 16 L96 46 L44 46 Z" fill="#2c3236" opacity="0.7"/><path d="M34 52 L106 52 L106 132 Q106 144 94 144 L46 144 Q34 144 34 132 Z" fill="#cfd8dc" opacity="0.35"/><path d="M34 52 L106 52 L106 132 Q106 144 94 144 L46 144 Q34 144 34 132 Z" fill="none" stroke="#8a9aa0" stroke-width="2" opacity="0.7"/><rect x="40" y="88" width="60" height="10" rx="3" fill="#d9536a" opacity="0.75"/><rect x="40" y="98" width="60" height="10" rx="3" fill="#c8425a" opacity="0.8"/><rect x="40" y="108" width="60" height="10" rx="3" fill="#b5374f" opacity="0.85"/><rect x="40" y="118" width="60" height="10" rx="3" fill="#a02f45" opacity="0.85"/><rect x="62" y="52" width="16" height="82" rx="6" fill="#e8f0f2" opacity="0.45"/><rect x="66" y="56" width="8" height="74" rx="4" fill="#ffffff" opacity="0.25"/><rect x="42" y="128" width="56" height="16" rx="5" fill="#5a6468" opacity="0.85"/><rect x="50" y="132" width="10" height="6" rx="2" fill="#d0b070"/><rect x="80" y="132" width="10" height="6" rx="2" fill="#d0b070"/><circle cx="62" cy="136" r="2" fill="#222"/><circle cx="78" cy="136" r="2" fill="#222"/><path d="M42 58 Q42 56 44 56 L48 56 L48 128 Q42 128 42 124 Z" fill="#ffffff" opacity="0.2"/></svg>`;
+
+let CATALOG = {};
+let PRODUCTS = [];
+let currentGroup = "all";
+let currentSubcat = "all";
+let currentSearch = "";
+let cart = [];
+let favorites = new Set();
+let isAdmin = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+const TG_ID = urlParams.get('tg_id');
+
+async function init() {
+    const r = await fetch('/api/catalog');
+    CATALOG = await r.json();
+    buildProducts();
+    renderCategories();
+    renderSubcategories();
+    renderCatalog();
+    updateCartUI();
+
+    const me = await (await fetch('/api/me?tg_id=' + TG_ID)).json();
+    isAdmin = me.is_admin;
+    if (isAdmin) {
+        document.getElementById('navAdmin').style.display = 'flex';
+        renderAdminList();
+    }
+}
+
+function buildProducts() {
+    PRODUCTS = [];
+    Object.entries(CATALOG).forEach(([groupId, group]) => {
+        Object.entries(group.categories || {}).forEach(([catId, cat]) => {
+            Object.entries(cat.products || {}).forEach(([prodId, p]) => {
+                PRODUCTS.push({
+                    id: `${groupId}_${prodId}`, group: groupId, groupLabel: group.label,
+                    category: cat.name, name: p.name, price: p.price,
+                    photo: p.photo, strength: p.strength,
+                    stock: parseInt(p.stock) || 0, desc: p.desc
+                });
+            });
+        });
+    });
+}
+
+function getImage(p) {
+    if (p.group === 'snus') return SNUS_IMG;
+    if (p.group === 'odnorazki') return DISPOSABLE_IMG;
+    if (p.group === 'cartridges') return CARTRIDGE_IMG;
+    if (p.group === 'pods') return POD_IMG;
+    return LIQUID_IMG;
+}
+
+function renderCategories() {
+    const bar = document.getElementById('categoryBar');
+    let html = `<div class="cat ${currentGroup === 'all' ? 'active' : ''}" data-group="all">Все</div>`;
+    Object.entries(CATALOG).forEach(([id, g]) => {
+        html += `<div class="cat ${currentGroup === id ? 'active' : ''}" data-group="${id}">${g.label}</div>`;
+    });
+    bar.innerHTML = html;
+    bar.querySelectorAll('.cat').forEach(el => {
+        el.addEventListener('click', () => {
+            currentGroup = el.dataset.group; currentSubcat = "all";
+            renderCategories(); renderSubcategories(); renderCatalog();
+        });
+    });
+}
+
+function renderSubcategories() {
+    const bar = document.getElementById('subcategoryBar');
+    if (currentGroup === 'all') { bar.innerHTML = ''; return; }
+    const group = CATALOG[currentGroup];
+    let html = `<div class="subcat ${currentSubcat === 'all' ? 'active' : ''}" data-sub="all">Все</div>`;
+    Object.entries(group.categories || {}).forEach(([id, cat]) => {
+        html += `<div class="subcat ${currentSubcat === id ? 'active' : ''}" data-sub="${id}">${cat.name}</div>`;
+    });
+    bar.innerHTML = html;
+    bar.querySelectorAll('.subcat').forEach(el => {
+        el.addEventListener('click', () => {
+            currentSubcat = el.dataset.sub; renderSubcategories(); renderCatalog();
+        });
+    });
+}
+
+function renderCatalog() {
+    const grid = document.getElementById('catalogGrid');
+    let filtered = PRODUCTS.filter(p => {
+        const matchGroup = currentGroup === "all" || p.group === currentGroup;
+        const matchSub = currentSubcat === "all" || p.category === CATALOG[currentGroup]?.categories[currentSubcat]?.name;
+        const matchSearch = p.name.toLowerCase().includes(currentSearch) || p.desc.toLowerCase().includes(currentSearch);
+        return matchGroup && matchSub && matchSearch;
+    });
+
+    grid.innerHTML = filtered.map(p => `
+        <div class="card">
+            <div class="card-img">${getImage(p)}</div>
+            <div class="fav-btn ${favorites.has(p.id) ? 'active' : ''}" onclick="toggleFav('${p.id}')">♡</div>
+            <div class="card-name">${p.name}</div>
+            <div class="card-desc">${p.category}${p.strength ? ' · ' + p.strength : ''}</div>
+            <div class="card-meta">
+                <span class="badge ${p.stock > 2 ? 'green' : 'orange'}">${p.stock > 2 ? 'В наличии: ' + p.stock : 'Осталось: ' + p.stock}</span>
+            </div>
+            <div class="price">${p.price} ₽</div>
+            <button class="btn-cart" onclick="addToCart('${p.id}')">В корзину</button>
+        </div>
+    `).join('');
+
+    document.getElementById('productsCount').innerText = filtered.length + " позиций";
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    currentSearch = e.target.value.toLowerCase();
+    renderCatalog();
+});
+
+function toggleFav(id) {
+    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    renderCatalog();
+}
+
+function addToCart(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const existing = cart.find(c => c.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ ...p, qty: 1 });
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const badge = document.getElementById('cartBadge');
+    const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+    if (totalQty > 0) { badge.style.display = 'inline-block'; badge.innerText = totalQty; }
+    else { badge.style.display = 'none'; }
+
+    const cartContent = document.getElementById('cartContent');
+    const cartTotal = document.getElementById('cartTotal');
+    const openOrderBtn = document.getElementById('openOrderBtn');
+    const orderForm = document.getElementById('orderForm');
+
+    if (cart.length === 0) {
+        cartContent.innerHTML = "Корзина пуста";
+        cartTotal.style.display = 'none';
+        openOrderBtn.style.display = 'none';
+        orderForm.classList.remove('active');
+    } else {
+        cartContent.innerHTML = cart.map((p, i) => `
+            <div class="cart-item">
+                <span>${p.name}</span>
+                <div class="cart-controls">
+                    <button class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
+                    <span>${p.qty}</span>
+                    <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+                    <span style="color:#ff8ed8;font-weight:700;">${p.price * p.qty} ₽</span>
+                    <button class="qty-btn" onclick="removeFromCart(${i})">✕</button>
+                </div>
+            </div>
+        `).join('');
+        cartTotal.style.display = 'flex';
+        openOrderBtn.style.display = 'block';
+        document.getElementById('cartTotalSum').innerText = cart.reduce((s, c) => s + c.price * c.qty, 0) + " ₽";
+    }
+}
+
+function changeQty(index, delta) {
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) cart.splice(index, 1);
+    updateCartUI();
+}
+
+function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
+
+function toggleOrderForm() {
+    document.getElementById('orderForm').classList.toggle('active');
+}
+
+async function submitOrder() {
+    const username = document.getElementById('orderUsername').value.trim();
+    const name = document.getElementById('orderName').value.trim();
+    const comment = document.getElementById('orderComment').value.trim();
+    const address = document.getElementById('orderAddress').value.trim();
+
+    if (!username || !address) {
+        alert('Укажи Telegram username и адрес доставки');
+        return;
+    }
+
+    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const items = cart.map(c => ({ name: c.name, price: c.price, qty: c.qty }));
+
+    const r = await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tg_id: TG_ID, username, name, comment, address, items, total })
+    });
+    const data = await r.json();
+    if (data.ok) {
+        alert('Заказ оформлен! Мы свяжемся с тобой в Telegram.');
+        cart = [];
+        updateCartUI();
+        document.getElementById('orderForm').classList.remove('active');
+        document.getElementById('orderUsername').value = '';
+        document.getElementById('orderName').value = '';
+        document.getElementById('orderComment').value = '';
+        document.getElementById('orderAddress').value = '';
+    } else {
+        alert('Ошибка: ' + (data.error || 'не удалось оформить'));
+    }
+}
+
+function renderAdminList() {
+    const container = document.getElementById('adminList');
+    let html = '';
+    Object.entries(CATALOG).forEach(([gid, g]) => {
+        Object.entries(g.categories || {}).forEach(([cid, cat]) => {
+            Object.entries(cat.products || {}).forEach(([pid, p]) => {
+                html += `
+                <div class="admin-row">
+                    <input class="admin-input" value="${p.name}" onchange="editProduct('${gid}','${cid}','${pid}','name',this.value)">
+                    <input class="admin-input" style="max-width:70px;" value="${p.price}" onchange="editProduct('${gid}','${cid}','${pid}','price',parseInt(this.value))">
+                    <input class="admin-input" style="max-width:55px;" value="${p.stock}" onchange="editProduct('${gid}','${cid}','${pid}','stock',this.value)">
+                    <button class="admin-del" onclick="deleteProduct('${gid}','${cid}','${pid}')">✕</button>
+                </div>`;
+            });
+        });
+    });
+    container.innerHTML = html;
+}
+
+function editProduct(gid, cid, pid, field, value) {
+    CATALOG[gid].categories[cid].products[pid][field] = value;
+}
+
+function deleteProduct(gid, cid, pid) {
+    delete CATALOG[gid].categories[cid].products[pid];
+    renderAdminList();
+    buildProducts();
+}
+
+async function saveCatalog() {
+    const r = await fetch('/api/catalog?tg_id=' + TG_ID, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(CATALOG)
+    });
+    if (r.ok) alert('Прайс сохранён!');
+    else alert('Ошибка: нет прав');
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + item.dataset.page).classList.add('active');
+    });
+});
+
+init();
+</script>
+</body>
+</html>
