@@ -6,14 +6,36 @@ import time
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 from flask import Flask, request, jsonify, send_from_directory, abort
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ==========================================================
-# НАСТРОЙКИ
+# НАСТРОЙКИ (из .env)
 # ==========================================================
-BOT_TOKEN = "ТВОЙ_ТОКЕН_БОТА"
-WEB_APP_URL = "https://твой-домен.ngrok.io"
-HOST = "0.0.0.0"
-PORT = 8080
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+WEB_APP_URL = os.getenv("WEB_APP_URL", "https://spooo3343443.github.io/-34/")
+HOST = os.getenv("HOST", "0.0.0.0")
+PORT = int(os.getenv("PORT", "8080"))
+
+# URL туннеля cloudflared (пишется start.ps1 в tunnel_url.txt)
+_TUNNEL_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tunnel_url.txt")
+
+def _read_tunnel_url():
+    try:
+        if os.path.exists(_TUNNEL_FILE):
+            with open(_TUNNEL_FILE, "r", encoding="ascii", errors="ignore") as f:
+                t = f.read().strip()
+            if t.startswith("https://"):
+                return t.rstrip("/")
+    except Exception:
+        pass
+    return None
+
+API_URL = os.getenv("API_URL") or _read_tunnel_url() or "http://localhost:8080"
+
+if not BOT_TOKEN or ":" not in BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN пустой или невалидный. Проверь файл .env")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CATALOG_FILE = os.path.join(BASE, "catalog.json")
@@ -50,7 +72,7 @@ def save_orders(orders):
 # ==========================================================
 # FLASK API
 # ==========================================================
-app = Flask(__name__, static_folder=BASE, static_url_path="")
+app = Flask(__name__)
 
 def is_admin_request():
     tg_id = request.args.get("tg_id") or request.form.get("tg_id")
@@ -60,10 +82,6 @@ def is_admin_request():
         except ValueError:
             return False
     return False
-
-@app.route("/")
-def index():
-    return send_from_directory(BASE, "index.html")
 
 @app.route("/api/catalog", methods=["GET"])
 def api_catalog():
@@ -206,7 +224,7 @@ def cmd_start(message):
     kb.add(
         InlineKeyboardButton(
             text="🛍 Открыть магазин",
-            web_app=WebAppInfo(url=f"{WEB_APP_URL}/?tg_id={message.from_user.id}")
+            web_app=WebAppInfo(url=f"{WEB_APP_URL}/?tg_id={message.from_user.id}&api={API_URL}")
         )
     )
     bot.send_message(
@@ -223,6 +241,8 @@ def cmd_start(message):
 # ==========================================================
 if __name__ == "__main__":
     threading.Thread(target=run_flask, daemon=True).start()
-    print(f"[+] Flask запущен на http://{HOST}:{PORT}")
-    print(f"[+] Бот запущен. WebApp URL: {WEB_APP_URL}")
+    print(f"[+] Flask API запущен на http://{HOST}:{PORT}")
+    print(f"[+] Бот запущен.")
+    print(f"[+] Мини-апп: {WEB_APP_URL}")
+    print(f"[+] API: {API_URL}")
     bot.infinity_polling(timeout=60, long_polling_timeout=30)
