@@ -95,6 +95,11 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
 .ref-how-title { font-size: 12px; font-weight: 700; color: #ffe0f4; margin-bottom: 8px; }
 .ref-how-step { font-size: 11px; color: #a87895; margin-bottom: 4px; }
 .discount-badge { background: linear-gradient(135deg, rgba(255, 110, 199, 0.2), rgba(179, 71, 160, 0.2)); border: 1px solid #ff6ec7; border-radius: 12px; padding: 14px; text-align: center; color: #ff8ed8; font-size: 14px; }
+.referral-bot-box { background: #1e0f18; border: 1px solid #3d1f30; border-radius: 10px; padding: 14px; text-align: center; margin-bottom: 14px; }
+.referral-bot-text { font-size: 13px; color: #f5e6f0; margin-bottom: 6px; }
+.referral-bot-hint { font-size: 12px; color: #a87895; }
+.referral-bot-hint code { background: #2a1422; padding: 2px 8px; border-radius: 6px; color: #ff8ed8; font-size: 12px; }
+.ref-how-step code { background: #2a1422; padding: 1px 6px; border-radius: 4px; color: #ff8ed8; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -167,9 +172,9 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
                 <div class="referral-title">🎁 Реферальная программа</div>
                 <div class="referral-desc">Пригласи друга и получи <b>скидку 10%</b> на следующий заказ! Твой друг тоже получит скидку 10%.</div>
                 
-                <div class="referral-link-box">
-                    <input type="text" class="referral-input" id="referralLink" readonly placeholder="Загрузка...">
-                    <button class="referral-copy" onclick="copyReferral()">Копировать</button>
+                <div class="referral-bot-box">
+                    <div class="referral-bot-text">Твоя реферальная ссылка — в боте:</div>
+                    <div class="referral-bot-hint">Отправь команду <code>/referral</code> боту и получи ссылку</div>
                 </div>
                 
                 <div class="referral-stats">
@@ -185,8 +190,8 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
                 
                 <div class="referral-how">
                     <div class="ref-how-title">Как это работает:</div>
-                    <div class="ref-how-step">1. Скопируй свою ссылку</div>
-                    <div class="ref-how-step">2. Отправь другу</div>
+                    <div class="ref-how-step">1. Напиши боту <code>/referral</code></div>
+                    <div class="ref-how-step">2. Скопируй ссылку и отправь другу</div>
                     <div class="ref-how-step">3. Друг переходит по ссылке → оба получают скидку 10%</div>
                 </div>
             </div>
@@ -276,7 +281,6 @@ async function loadProfile() {
         const r = await fetch(API_BASE + '/api/referral?tg_id=' + TG_ID);
         const data = await r.json();
         
-        document.getElementById('referralLink').value = data.link || '';
         document.getElementById('invitedCount').textContent = data.invited_count || 0;
         document.getElementById('discountStatus').textContent = data.has_discount ? '10%' : '—';
         
@@ -299,22 +303,6 @@ async function loadProfile() {
         document.getElementById('profileName').textContent = 'Пользователь';
         document.getElementById('profileId').textContent = 'ID: ' + TG_ID;
     }
-}
-
-function copyReferral() {
-    const input = document.getElementById('referralLink');
-    input.select();
-    input.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(input.value).then(() => {
-        const btn = document.querySelector('.referral-copy');
-        btn.textContent = 'Скопировано!';
-        setTimeout(() => btn.textContent = 'Копировать', 2000);
-    }).catch(() => {
-        document.execCommand('copy');
-        const btn = document.querySelector('.referral-copy');
-        btn.textContent = 'Скопировано!';
-        setTimeout(() => btn.textContent = 'Копировать', 2000);
-    });
 }
 
 function buildProducts() {

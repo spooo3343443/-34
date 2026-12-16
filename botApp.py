@@ -345,6 +345,32 @@ def cmd_start(message):
     if message.from_user.id in load_admins():
         bot.send_message(message.chat.id, "Ты админ. Уведомления о заказах будут приходить сюда.")
 
+@bot.message_handler(commands=["referral"])
+def cmd_referral(message):
+    """Команда /referral — отправляет реферальную ссылку"""
+    user_id = message.from_user.id
+    bot_info = bot.get_me()
+    ref_link = f"https://t.me/{bot_info.username}?start=ref_{user_id}"
+    
+    # Статистика
+    referrals = load_referrals()
+    invited_count = sum(1 for v in referrals.values() if str(v.get("referrer_id")) == str(user_id))
+    has_discount = str(user_id) in referrals
+    
+    text = (
+        "🎁 <b>Реферальная программа NIIKON BUST</b>\n\n"
+        "Твоя ссылка:\n"
+        f"<code>{ref_link}</code>\n\n"
+        "Пригласи друга — получите <b>скидку 10%</b> каждый!\n\n"
+        f"Приглашено: <b>{invited_count}</b>\n"
+        f"Твоя скидка: <b>{'10%' if has_discount else 'нет'}</b>"
+    )
+    
+    kb = InlineKeyboardMarkup()
+    kb.add(InlineKeyboardButton("📋 Скопировать ссылку", url=ref_link))
+    
+    bot.send_message(message.chat.id, text, reply_markup=kb)
+
 # ==========================================================
 # ЗАПУСК
 # ==========================================================
