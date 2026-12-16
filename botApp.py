@@ -168,8 +168,12 @@ def api_referral():
     # Есть ли скидка у пользователя (его кто-то пригласил)
     has_discount = user_key in referrals and referrals[user_key].get("referrer_id") is not None
     
-    # Ссылка: WEB_APP_URL с параметром ref
-    referral_link = f"{WEB_APP_URL}?ref={tg_id}"
+    # Ссылка: deep link на бота
+    try:
+        bot_info = bot.get_me()
+        referral_link = f"https://t.me/{bot_info.username}?start=ref_{tg_id}"
+    except Exception:
+        referral_link = f"https://t.me/your_bot?start=ref_{tg_id}"
     
     return jsonify({
         "link": referral_link,

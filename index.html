@@ -172,9 +172,9 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
                 <div class="referral-title">🎁 Реферальная программа</div>
                 <div class="referral-desc">Пригласи друга и получи <b>скидку 10%</b> на следующий заказ! Твой друг тоже получит скидку 10%.</div>
                 
-                <div class="referral-bot-box">
-                    <div class="referral-bot-text">Твоя реферальная ссылка — в боте:</div>
-                    <div class="referral-bot-hint">Отправь команду <code>/referral</code> боту и получи ссылку</div>
+                <div class="referral-link-box">
+                    <input type="text" class="referral-input" id="referralLink" readonly placeholder="Загрузка...">
+                    <button class="referral-copy" onclick="copyReferral()">Копировать</button>
                 </div>
                 
                 <div class="referral-stats">
@@ -190,8 +190,8 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
                 
                 <div class="referral-how">
                     <div class="ref-how-title">Как это работает:</div>
-                    <div class="ref-how-step">1. Напиши боту <code>/referral</code></div>
-                    <div class="ref-how-step">2. Скопируй ссылку и отправь другу</div>
+                    <div class="ref-how-step">1. Скопируй свою ссылку</div>
+                    <div class="ref-how-step">2. Отправь другу</div>
                     <div class="ref-how-step">3. Друг переходит по ссылке → оба получают скидку 10%</div>
                 </div>
             </div>
@@ -281,6 +281,7 @@ async function loadProfile() {
         const r = await fetch(API_BASE + '/api/referral?tg_id=' + TG_ID);
         const data = await r.json();
         
+        document.getElementById('referralLink').value = data.link || '';
         document.getElementById('invitedCount').textContent = data.invited_count || 0;
         document.getElementById('discountStatus').textContent = data.has_discount ? '10%' : '—';
         
@@ -303,6 +304,22 @@ async function loadProfile() {
         document.getElementById('profileName').textContent = 'Пользователь';
         document.getElementById('profileId').textContent = 'ID: ' + TG_ID;
     }
+}
+
+function copyReferral() {
+    const input = document.getElementById('referralLink');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(input.value).then(() => {
+        const btn = document.querySelector('.referral-copy');
+        btn.textContent = 'Скопировано!';
+        setTimeout(() => btn.textContent = 'Копировать', 2000);
+    }).catch(() => {
+        document.execCommand('copy');
+        const btn = document.querySelector('.referral-copy');
+        btn.textContent = 'Скопировано!';
+        setTimeout(() => btn.textContent = 'Копировать', 2000);
+    });
 }
 
 function buildProducts() {
