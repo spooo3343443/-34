@@ -30,15 +30,16 @@ h1 { font-size: 22px; font-weight: 800; margin: 10px 0 14px; color: #ffe0f4; tex
 .subcat.active { border-color: #ff6ec7; color: #ff8ed8; }
 .section-title { font-size: 15px; font-weight: 700; margin: 14px 0 10px; display: flex; justify-content: space-between; color: #ffe0f4; }
 .section-title span { font-size: 12px; color: #a87895; font-weight: 400; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
 .card { background: linear-gradient(180deg, #24121d 0%, #1a0d16 100%); border: 1px solid #3d1f30; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; position: relative; transition: 0.2s; }
+.card .btn-cart { margin-top: auto; }
 .card:hover { border-color: #ff6ec7; box-shadow: 0 0 20px rgba(255, 110, 199, 0.2); }
 .card-img { height: 110px; border-radius: 10px; background: radial-gradient(circle at 50% 60%, #2d1225 0%, #160a12 100%); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; overflow: hidden; }
 .card-img svg { height: 95px; width: auto; }
 .fav-btn { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(26, 13, 22, 0.85); display: flex; align-items: center; justify-content: center; color: #b58aa3; font-size: 13px; cursor: pointer; border: 1px solid #3d1f30; }
 .fav-btn.active { color: #ff6ec7; border-color: #ff6ec7; }
-.card-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; color: #ffe0f4; }
-.card-desc { font-size: 11px; color: #a87895; margin-bottom: 6px; }
+.card-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; color: #ffe0f4; min-height: 32px; }
+.card-desc { font-size: 11px; color: #a87895; margin-bottom: 6px; min-height: 14px; }
 .card-meta { display: flex; justify-content: space-between; font-size: 10px; color: #a87895; margin-bottom: 8px; }
 .badge { padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 600; }
 .badge.green { background: rgba(255, 110, 199, 0.2); color: #ff8ed8; }
