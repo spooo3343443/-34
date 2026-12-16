@@ -169,9 +169,10 @@ let isAdmin = false;
 
 const urlParams = new URLSearchParams(window.location.search);
 const TG_ID = urlParams.get('tg_id');
+const API_BASE = urlParams.get('api') || 'https://niikon-bust.onrender.com';
 
 async function init() {
-    const r = await fetch('/api/catalog');
+    const r = await fetch(API_BASE + '/api/catalog');
     CATALOG = await r.json();
     buildProducts();
     renderCategories();
@@ -179,7 +180,7 @@ async function init() {
     renderCatalog();
     updateCartUI();
 
-    const me = await (await fetch('/api/me?tg_id=' + TG_ID)).json();
+    const me = await (await fetch(API_BASE + '/api/me?tg_id=' + TG_ID)).json();
     isAdmin = me.is_admin;
     if (isAdmin) {
         document.getElementById('navAdmin').style.display = 'flex';
@@ -348,7 +349,7 @@ async function submitOrder() {
     const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
     const items = cart.map(c => ({ name: c.name, price: c.price, qty: c.qty }));
 
-    const r = await fetch('/api/order', {
+    const r = await fetch(API_BASE + '/api/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tg_id: TG_ID, username, name, comment, address, items, total })
@@ -398,7 +399,7 @@ function deleteProduct(gid, cid, pid) {
 }
 
 async function saveCatalog() {
-    const r = await fetch('/api/catalog?tg_id=' + TG_ID, {
+    const r = await fetch(API_BASE + '/api/catalog?tg_id=' + TG_ID, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(CATALOG)
