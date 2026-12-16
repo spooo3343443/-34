@@ -195,15 +195,6 @@
           "fs18_1": {"name": "Тройное манго", "price": 1160, "photo": "", "strength": "", "stock": "1", "desc": ""},
           "fs18_2": {"name": "Фруктовый микс", "price": 1160, "photo": "", "strength": "", "stock": "1", "desc": ""}
         }
-      },
-      "elfbar": {
-        "name": "ELF BAR",
-        "products": {
-          "elf_flavor_1": {"name": "ELF BAR — Ледяная мята", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""},
-          "elf_flavor_2": {"name": "ELF BAR — Лайм грейпфрут лед", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""},
-          "elf_flavor_3": {"name": "ELF BAR — Ледяной арбуз мята", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""},
-          "elf_flavor_4": {"name": "ELF BAR — Meta Moon", "price": 550, "photo": "", "strength": "50 мг", "stock": "1", "desc": ""}
-        }
       }
     }
   },
