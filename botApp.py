@@ -6,21 +6,14 @@ import time
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 from flask import Flask, request, jsonify, send_from_directory, abort
-from dotenv import load_dotenv
-
-load_dotenv()
 
 # ==========================================================
-# НАСТРОЙКИ (из .env)
+# НАСТРОЙКИ
 # ==========================================================
-BOT_TOKEN = os.getenv("BOT_TOKEN", "")
-WEB_APP_URL = os.getenv("WEB_APP_URL", "")       # URL мини-аппа (GitHub Pages)
-API_URL = os.getenv("API_URL", WEB_APP_URL)       # URL API-сервера (Render/VPS)
-HOST = os.getenv("HOST", "0.0.0.0")
-PORT = int(os.getenv("PORT", "8080"))
-
-if not BOT_TOKEN:
-    raise RuntimeError("BOT_TOKEN не задан. Создай .env на основе .env.example")
+BOT_TOKEN = "ТВОЙ_ТОКЕН_БОТА"
+WEB_APP_URL = "https://твой-домен.ngrok.io"
+HOST = "0.0.0.0"
+PORT = 8080
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CATALOG_FILE = os.path.join(BASE, "catalog.json")
@@ -57,7 +50,7 @@ def save_orders(orders):
 # ==========================================================
 # FLASK API
 # ==========================================================
-app = Flask(__name__)
+app = Flask(__name__, static_folder=BASE, static_url_path="")
 
 def is_admin_request():
     tg_id = request.args.get("tg_id") or request.form.get("tg_id")
@@ -67,6 +60,10 @@ def is_admin_request():
         except ValueError:
             return False
     return False
+
+@app.route("/")
+def index():
+    return send_from_directory(BASE, "index.html")
 
 @app.route("/api/catalog", methods=["GET"])
 def api_catalog():
@@ -209,7 +206,7 @@ def cmd_start(message):
     kb.add(
         InlineKeyboardButton(
             text="🛍 Открыть магазин",
-            web_app=WebAppInfo(url=f"{WEB_APP_URL}/?tg_id={message.from_user.id}&api={API_URL}")
+            web_app=WebAppInfo(url=f"{WEB_APP_URL}/?tg_id={message.from_user.id}")
         )
     )
     bot.send_message(
@@ -226,8 +223,6 @@ def cmd_start(message):
 # ==========================================================
 if __name__ == "__main__":
     threading.Thread(target=run_flask, daemon=True).start()
-    print(f"[+] Flask API запущен на http://{HOST}:{PORT}")
-    print(f"[+] Бот запущен.")
-    print(f"[+] Мини-апп: {WEB_APP_URL}")
-    print(f"[+] API: {API_URL}")
+    print(f"[+] Flask запущен на http://{HOST}:{PORT}")
+    print(f"[+] Бот запущен. WebApp URL: {WEB_APP_URL}")
     bot.infinity_polling(timeout=60, long_polling_timeout=30)
